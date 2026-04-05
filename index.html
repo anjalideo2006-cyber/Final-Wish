@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Last Birthday Surprise for LARAKUUU</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(-45deg, #ff5f9e, #ff9a9e, #8ec5fc, #b388ff);
+      background-size: 400% 400%;
+      animation: bg 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes bg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .balloon-area {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 55px;
+      height: 70px;
+      border-radius: 50% 50% 45% 45%;
+      animation: rise linear forwards;
+      opacity: 0.9;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 65px;
+      background: rgba(255,255,255,0.7);
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 4px;
+      padding: 10px 14px;
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      padding: 28px 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .highlight {
+      color: #ffe066;
+      font-weight: bold;
+    }
+
+    .special-grid,
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .special-box,
+    .question-box {
+      background: rgba(255,255,255,0.18);
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .long-message {
+      text-align: left;
+      max-width: 850px;
+      margin: 20px auto 0;
+      background: rgba(255,255,255,0.18);
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .popup-content {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      background: white;
+      color: #ff4f87;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: pink;
+      font-size: 20px;
+      animation: floatHeart linear forwards;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    @keyframes floatHeart {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 16px;
+      z-index: 9997;
+      opacity: 0.95;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.3rem; }
+      h2 { font-size: 1.7rem; }
+      p { font-size: 1rem; }
+      .container { padding: 24px 16px; }
+      .special-grid, .question-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 20px 10px; }
+      .container { padding: 20px 14px; border-radius: 20px; }
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.4rem; }
+      p { font-size: 0.96rem; }
+      nav a {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        margin: 3px;
+      }
+      .popup-content { padding: 22px 14px; }
+      .btn {
+        width: 100%;
+        max-width: 240px;
+        font-size: 0.95rem;
+      }
+      .long-message {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="balloon-area" id="balloonArea"></div>
+
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#special">Special</a>
+    <a href="#words">Words</a>
+    <a href="#questions">Questions</a>
+    <a href="#message">Message</a>
+  </nav>
+
+  <section id="hero">
+    <div class="container">
+      <h1>🎉 One Last Birthday Surprise for <span class="highlight">LARAKUUU</span> 🎂</h1>
+      <p>
+        Before this beautiful day ends, I wanted to leave one more smile for <span class="highlight">Saaleha</span> 💖<br>
+        Because someone as special as you deserves to feel celebrated till the very last moment of your day.
+      </p>
+    </div>
+  </section>
+
+  <section id="special">
+    <div class="container">
+      <h2>💖 Why You Are So Special 💖</h2>
+      <div class="special-grid">
+        <div class="special-box">You make everything brighter just by being there.</div>
+        <div class="special-box">Your smile is beautiful and unforgettable.</div>
+        <div class="special-box">You have a kind heart and a lovely soul.</div>
+        <div class="special-box">You deserve happiness, peace, and endless love.</div>
+        <div class="special-box">You are one of the most special people ever.</div>
+        <div class="special-box">Today is beautiful because it celebrates you.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="container">
+      <h2>💗 A Few Long Heartfelt Words for You 💗</h2>
+      <div class="long-message">
+        <p>
+          Saaleha, before your birthday comes to an end, I just wanted to leave you with one more little reminder of how special you truly are. Some people pass through life quietly, and some people leave a beautiful feeling behind them everywhere they go — and you are that kind of person. There is something about your presence, your smile, your energy, and the way you exist that makes things feel lighter, warmer, and more meaningful. You deserve to be celebrated not just today, but every single day, because the kind of heart you have is rare, and the kind of person you are is unforgettable. I hope this year brings you the kind of happiness that stays, the kind of peace that calms your heart, and the kind of success that makes you proud of yourself. I hope you always remember that you are deeply appreciated, beautifully unique, and worthy of all the good things life can offer. No matter how this day ends, I hope you carry its love with you long after the candles are gone, long after the messages slow down, and long after the clock changes. You deserve genuine smiles, soft moments, unforgettable memories, and people who see your worth clearly. And if this little surprise gave you even one real smile, then that alone makes it worth it. Happy Birthday once again, LARAKUUU — may your next chapter be full of beauty, laughter, love, and everything your heart has been quietly wishing for.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="container">
+      <h2>❓ Cute Questions for You ❓</h2>
+      <div class="question-grid">
+        <div class="question-box">What made you smile the most today? ✨</div>
+        <div class="question-box">Which moment of your birthday was your favorite? 🎁</div>
+        <div class="question-box">What is one memory from today you want to keep forever? 💭</div>
+        <div class="question-box">What is one wish you want this new year of life to bring? 🌸</div>
+        <div class="question-box">What makes your heart happiest? 💖</div>
+        <div class="question-box">Most important question: how are you this amazing? 😊</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="message">
+    <div class="container">
+      <h2>💌 Final Message 💌</h2>
+      <p>
+        Happy Birthday once again, <span class="highlight">LARAKUUU</span> 💖<br><br>
+        Even if this special day is coming to an end, I hope the happiness, warmth, and love from today stay with you for a very long time.
+        You deserve beautiful moments, genuine smiles, peace in your heart, and success in everything you do.
+        <br><br>
+        I hope this little surprise made your day a little sweeter and reminded you just how special <span class="highlight">Saaleha</span> truly is.
+      </p>
+    </div>
+  </section>
+
+  <div class="popup" id="birthdayPopup">
+    <div class="popup-content">
+      <h2>🎉 One More Surprise for LARAKUUU 🎉</h2>
+      <p>Before your birthday ends, here’s one last little smile for you 💖</p>
+      <button class="btn" onclick="closePopup()">Open Surprise ✨</button>
+    </div>
+  </div>
+
+  <script>
+    function closePopup() {
+      document.getElementById("birthdayPopup").style.display = "none";
+    }
+
+    function createBalloon() {
+      const balloonArea = document.getElementById("balloonArea");
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+
+      const colors = ["#ff4f87", "#ffd166", "#7afcff", "#b388ff", "#ffffff", "#ff85a1"];
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+      balloonArea.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 12000);
+    }
+
+    function launchHearts() {
+      let count = 0;
+      const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = ["💖", "💕", "💗", "💘"][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (18 + Math.random() * 18) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+
+        count++;
+        if (count > 35) clearInterval(interval);
+      }, 250);
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff4f87", "#ffe066", "#7afcff", "#ffffff", "#b388ff"];
+      let count = 0;
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 7; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * window.innerWidth + "px";
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDuration = (3 + Math.random() * 3) + "s";
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 7000);
+        }
+
+        count++;
+        if (count > 25) clearInterval(interval);
+      }, 150);
+    }
+
+    setInterval(createBalloon, 700);
+    launchHearts();
+    launchConfetti();
+  </script>
+
+</body>
+</html>
